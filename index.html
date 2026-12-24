@@ -812,8 +812,19 @@
       var PLANS = {
         "200M": { label: "200M / 60M ＋ 第四台（跳檔價 $3,600／年）", monthly: 250 },
         "120M": { label: "120M / 40M ＋ 第四台（跳檔價 $2,600／年）", monthly: 180 },
-        "tv":   { label: "單辦第四台（跳檔價 $1,800／年）", monthly: 135 }
+        "tv":   { label: "單辦第四台（跳檔價 $1,800／年）", monthly: 135 },
+        "xz150": { label: "汐止 150M/70M 專線光纖（月均 $149）", monthly: 149 },
+        "xz300": { label: "汐止 300M/150M 專線光纖（月均 $199）", monthly: 199 },
+        "xz600": { label: "汐止 600M/300M 專線光纖（月均 $299）", monthly: 299 },
+        "xz1g": { label: "汐止 1G/600M 專線光纖（月均 $349）", monthly: 349 }
       };
+      var TAIPEI_OPTS = '<option value="200M" selected>台北 200M/60M ＋ 第四台（$3,600／年）</option><option value="120M">台北 120M/40M ＋ 第四台（$2,600／年）</option><option value="tv">台北單辦第四台（$1,800／年）</option>';
+      var XIZHI_OPTS = '<option value="xz150" selected>汐止 150M/70M（月均 $149）</option><option value="xz300">汐止 300M/150M（月均 $199）</option><option value="xz600">汐止 600M/300M（月均 $299）</option><option value="xz1g">汐止 1G/600M（月均 $349）</option>';
+      function syncPlans(){
+        var isXz = document.getElementById("regionSelect").value.indexOf("汐止") >= 0;
+        document.getElementById("planSelect").innerHTML = isXz ? XIZHI_OPTS : TAIPEI_OPTS;
+      }
+      document.getElementById("regionSelect").addEventListener("change", syncPlans);
 
       function showToast(msg) {
         var t = document.getElementById("toast");
